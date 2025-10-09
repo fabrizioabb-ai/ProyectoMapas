@@ -4,7 +4,7 @@
     "year": 2025,
     "basin": "north_atlantic",
     "invest": false,
-    "ace": 2.175,
+    "ace": 2.4775,
     "realtime": true,
     "history": [
         {
@@ -181,6 +181,14 @@
             "lon": -58.5,
             "vmax": 55,
             "mslp": 999,
+            "type": "TS"
+        },
+        {
+            "time": "2025-10-09 18:00:00",
+            "lat": 16.8,
+            "lon": -60.1,
+            "vmax": 55,
+            "mslp": 1001,
             "type": "TS"
         }
     ],

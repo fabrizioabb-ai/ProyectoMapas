@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw
 
 # --- CONFIGURACIÓN DE LA APP Y RUTAS ---
 app = FastAPI(title="Visor de Tormentas")
+#3
 
 # Rutas relativas al archivo web_server.py
 RUTA_MAPAS_ORIGEN = os.path.join(os.path.dirname(__file__), '..', 'datos', 'mapas_generados')

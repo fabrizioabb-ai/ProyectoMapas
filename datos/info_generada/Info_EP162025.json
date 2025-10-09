@@ -4,7 +4,7 @@
     "year": 2025,
     "basin": "east_pacific",
     "invest": false,
-    "ace": 9.54,
+    "ace": 9.7,
     "realtime": true,
     "history": [
         {
@@ -259,6 +259,14 @@
             "time": "2025-10-09 12:00:00",
             "lat": 23.6,
             "lon": -114.5,
+            "vmax": 40,
+            "mslp": 996,
+            "type": "TS"
+        },
+        {
+            "time": "2025-10-09 18:00:00",
+            "lat": 24.1,
+            "lon": -114.8,
             "vmax": 40,
             "mslp": 996,
             "type": "TS"
