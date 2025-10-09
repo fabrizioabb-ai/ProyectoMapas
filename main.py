@@ -54,7 +54,7 @@ if __name__ == "__main__":
     # se ejecute para siempre hasta que detengamos el programa manualmente (con Ctrl+C).
     while True:
 
-        # Llamamos a nuestra función principal que hace todo el trabajo.
+
         ejecutar_ciclo_de_monitoreo()
 
         # --- PERIODO DE ESPERA ---
