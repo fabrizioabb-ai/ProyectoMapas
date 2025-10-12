@@ -1,8 +1,6 @@
 import os
 import time
 
-from datetime import datetime
-
 # Paso 1: Importar la función principal desde nuestro otro módulo.
 # PyCharm entenderá esta conexión y te ayudará con el autocompletado.
 from data_generator import generar_datos_tormentas
@@ -20,23 +18,23 @@ def ejecutar_ciclo_de_monitoreo():
     print(f"### INICIANDO CICLO DE MONITOREO: {time.ctime()} ###")
     print("##################################################\n")
 
+    # --- CONFIGURACIÓN DE RUTAS ---
+    # Se definen las carpetas donde el generador guardará los archivos.
+    # Es una buena práctica definirlas aquí, en el script principal.
+    ruta_mapas = 'datos/mapas_generados'
+    ruta_info = 'datos/info_generada'
 
-    timestamp_carpeta = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    print(f"Creando directorio para esta ejecución: {timestamp_carpeta}")
-
-    # Construimos las rutas finales dentro de esta carpeta única
-    ruta_base_ejecucion = os.path.join('datos', timestamp_carpeta)
-    ruta_mapas = os.path.join(ruta_base_ejecucion, 'mapas_generados')
-    ruta_info = os.path.join(ruta_base_ejecucion, 'info_generada')
-
-    # os.makedirs creará toda la estructura de carpetas necesaria
+    # Nos aseguramos de que las carpetas existan antes de empezar.
+    # os.makedirs con exist_ok=True no dará error si la carpeta ya existe.
     print(f"Verificando que las carpetas de destino existan...")
     os.makedirs(ruta_mapas, exist_ok=True)
     os.makedirs(ruta_info, exist_ok=True)
-    print(f"✅ Carpetas listas en: '{ruta_base_ejecucion}'\n")
+    print("✅ Carpetas listas.\n")
 
     # --- PASO 1: GENERACIÓN DE DATOS ---
-    # Le pasamos las rutas recién creadas al generador.
+    # Aquí es donde se produce la "magia". Llamamos a la función que
+    # importamos desde data_generator.py y le pasamos las rutas
+    # donde queremos que guarde los resultados.
     print("--- [TAREA] Llamando al módulo de generación de datos de Tropycal ---")
     generar_datos_tormentas(ruta_mapas, ruta_info)
     print("--- [TAREA] Módulo de generación finalizado. ---\n")
@@ -61,7 +59,7 @@ if __name__ == "__main__":
 
         # --- PERIODO DE ESPERA ---
         # Después de que el ciclo termina, el programa se detiene aquí.
-        tiempo_de_espera_segundos = 10800  # 1 hora = 60 minutos * 60 segundos
+        tiempo_de_espera_segundos = 3600  # 1 hora = 60 minutos * 60 segundos
 
         print(f"\nPróxima ejecución programada en {int(tiempo_de_espera_segundos / 60)} minutos...")
 
