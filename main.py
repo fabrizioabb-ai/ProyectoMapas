@@ -65,5 +65,5 @@ if __name__ == "__main__":
 
         print(f"\nPróxima ejecución programada en {int(tiempo_de_espera_segundos / 60)} minutos...")
 
-        # time.sleep() pausa la ejecución del programa por el número de segundos especificado.
+
         time.sleep(tiempo_de_espera_segundos)
