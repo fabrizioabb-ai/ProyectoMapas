@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 # --------------------------------------------------------------------------
 # ESTAS SON LAS FUNCIONES AUXILIARES DE TU CELDA 6 (para guardar JSONs)
-# --------------------------------------------------------------------------
+# ------------------------------------- -------------------------------------
 def save_realtime_storm_json(storm, filename):
     data = {
         "id": storm.id, "name": storm.name, "year": storm.year, "basin": storm.basin,
@@ -33,7 +33,7 @@ def save_realtime_storm_json(storm, filename):
         data["forecast"] = None
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
-    print(f"✅ Datos JSON guardados en {os.path.basename(filename)}")
+    print(f" Datos JSON guardados en {os.path.basename(filename)}")
 
 def save_invest_json(invest, filename):
     data = {
@@ -42,7 +42,7 @@ def save_invest_json(invest, filename):
     }
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
-    print(f"✅ Datos del invest guardados en {os.path.basename(filename)}")
+    print(f" Datos del invest guardados en {os.path.basename(filename)}")
 
 # --------------------------------------------------------------------------
 # ESTA ES LA FUNCIÓN PRINCIPAL QUE ORQUESTA TODA LA LÓGICA DE TU NOTEBOOK
@@ -57,7 +57,7 @@ def generar_datos_tormentas(ruta_mapas, ruta_info):
     try:
         realtime_obj = realtime.Realtime()
     except Exception as e:
-        print(f"❌ Error al inicializar Tropycal: {e}")
+        print(f" Error al inicializar Tropycal: {e}")
         return
 
     # Mostrar todas las tormentas activas
@@ -65,10 +65,10 @@ def generar_datos_tormentas(ruta_mapas, ruta_info):
                              realtime_obj.list_active_storms(basin='east_pacific')
 
     if not tormentas_activas_ids:
-        print("🌪️ No hay tormentas activas en este momento.")
+        print(" No hay tormentas activas en este momento.")
         return
 
-    print("🌪️ Tormentas activas encontradas:\n")
+    print(" Tormentas activas encontradas:\n")
     for storm_id in tormentas_activas_ids:
         try:
             storm = realtime_obj.get_storm(storm_id)
@@ -81,7 +81,7 @@ def generar_datos_tormentas(ruta_mapas, ruta_info):
         try:
             storm = realtime_obj.get_storm(storm_id)
             storm_name = storm.name
-            print(f"\n📦 Procesando tormenta: {storm_name} ({storm_id})")
+            print(f"\n Procesando tormenta: {storm_name} ({storm_id})")
 
             # Crear nombres de archivo usando os.path.join para compatibilidad
             forecast_path = os.path.join(ruta_mapas, f'Forecast_{storm_id}.png')
@@ -91,19 +91,19 @@ def generar_datos_tormentas(ruta_mapas, ruta_info):
             if not storm.invest:
                 try:
                     storm.plot_forecast_realtime(save_path=forecast_path)
-                    print(f"✅ Mapa Forecast guardado en {os.path.basename(forecast_path)}")
+                    print(f" Mapa Forecast guardado en {os.path.basename(forecast_path)}")
                 except Exception as e:
-                    print(f"⚠️ No se pudo generar forecast para {storm_name}: {e}")
+                    print(f" No se pudo generar forecast para {storm_name}: {e}")
 
                 try:
                     ax = storm.plot_models_wind()
                     plt.savefig(models_path, dpi=150, bbox_inches='tight')
                     plt.close()
-                    print(f"✅ Mapa de Modelos guardado en {os.path.basename(models_path)}")
+                    print(f" Mapa de Modelos guardado en {os.path.basename(models_path)}")
                 except Exception as e:
-                    print(f"⚠️ No se pudo generar modelos para {storm_name}: {e}")
+                    print(f" No se pudo generar modelos para {storm_name}: {e}")
             else:
-                print(f"🔍 Invest detectado: {storm_name}, solo guardando información JSON")
+                print(f" Invest detectado: {storm_name}, solo guardando información JSON")
 
             # Guardar info en JSON (siempre)
             if storm.invest:
@@ -112,6 +112,6 @@ def generar_datos_tormentas(ruta_mapas, ruta_info):
                 save_realtime_storm_json(storm, json_path)
 
         except Exception as e:
-            print(f"❌ Error fatal procesando {storm_id}: {e}")
+            print(f" Error fatal procesando {storm_id}: {e}")
 
-    print("\n🎯 Generación de datos completada.")
+    print("\Generación de datos completada.")
