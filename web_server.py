@@ -88,7 +88,6 @@ def obtener_mapa_decorado(nombre_mapa: str):
     """
     print(f"Petición recibida para decorar el mapa: {nombre_mapa}")
 
-
     ruta_origen_mapa = encontrar_ruta_mapa(nombre_mapa)
 
     if not ruta_origen_mapa:
