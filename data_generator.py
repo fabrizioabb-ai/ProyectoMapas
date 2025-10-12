@@ -110,6 +110,7 @@ def generar_datos_tormentas(ruta_mapas, ruta_info):
                 save_invest_json(storm, json_path)
             else:
                 save_realtime_storm_json(storm, json_path)
+
         except Exception as e:
             print(f" Error fatal procesando {storm_id}: {e}")
 
