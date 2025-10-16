@@ -1,6 +1,7 @@
 import os
 import json
 from tropycal import realtime
+from datetime import datetime
 import matplotlib.pyplot as plt
 
 # --------------------------------------------------------------------------
@@ -9,7 +10,7 @@ import matplotlib.pyplot as plt
 def save_realtime_storm_json(storm, filename):
     data = {
         "id": storm.id, "name": storm.name, "year": storm.year, "basin": storm.basin,
-        "invest": storm.invest, "ace": storm.ace, "realtime": storm.realtime, "history": []
+        "invest": storm.invest, "ace": storm.ace, "realtime": storm.realtime, "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "history": []
     }
     for i in range(len(storm.time)):
         entry = {
@@ -38,6 +39,7 @@ def save_realtime_storm_json(storm, filename):
 def save_invest_json(invest, filename):
     data = {
         "id": invest.id, "name": invest.name, "invest": invest.invest,
+        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "realtime_formation_prob": invest.get_realtime_formation_prob()
     }
     with open(filename, "w", encoding="utf-8") as f:
